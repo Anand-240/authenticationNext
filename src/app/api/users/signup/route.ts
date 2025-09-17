@@ -37,14 +37,20 @@ export async function POST(request: NextRequest) {
        return NextResponse.json({
         message: "User created successfully",
         success: true,
-        savedUser
-
-    }),  
+        id: savedUser._id,
+        username: savedUser.username,
+        email: savedUser.email
+       });
         
-        
 
-    } catch (error) { 
-        return NextResponse.json({error: error.message},
-             {status: 500})
+    } catch (error: unknown) {
+        let errorMessage = "An error occurred";
+        if (error instanceof Error) {
+            errorMessage = error.message;
+        }
+        return NextResponse.json(
+            { error: errorMessage },
+            { status: 500 }
+        );
     }
 }
